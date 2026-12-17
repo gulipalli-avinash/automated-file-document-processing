@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}File index · FileFlow{% endblock %}{% block content %}
+<a class="back" href="/">← Dashboard</a><p class="eyebrow">SEARCHABLE METADATA</p><h1>File index</h1>
+<form class="search" method="get"><input name="q" value="{{ q }}" placeholder="Search filename, category, path, or SHA-256"><button class="button primary">Search</button></form>
+<div class="panel table-wrap"><table><thead><tr><th>File</th><th>Category</th><th>Extension</th><th>Size</th><th>SHA-256</th><th>Duplicate</th></tr></thead><tbody>
+{% for f in files %}<tr><td><strong>{{ f.original_name }}</strong><small>{{ f.stored_path }}</small></td><td>{{ f.category }}</td><td>{{ f.extension or '—' }}</td><td>{{ (f.size_bytes / 1024)|round(1) }} KB</td><td><code>{{ f.sha256[:16] }}…</code></td><td>{{ 'Yes' if f.is_duplicate else 'No' }}</td></tr>{% else %}<tr><td colspan="6">No matching files.</td></tr>{% endfor %}
+</tbody></table></div>{% endblock %}

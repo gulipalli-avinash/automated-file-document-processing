@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Dashboard · FileFlow{% endblock %}{% block content %}
+<section class="hero"><div><p class="eyebrow">AUTOMATED FILE ORGANISATION</p><h1>Your files,<br><span>in their place.</span></h1><p class="muted">Drop files into your inbox. FileFlow sorts them, checks duplicates, and builds a searchable index.</p></div>
+<form method="post" action="/scan"><button class="button primary">↻ Scan inbox now</button></form></section>
+<section class="stats"><div><small>Unique files indexed</small><strong>{{ total }}</strong></div><div><small>Duplicates detected</small><strong>{{ duplicates }}</strong></div><div><small>File categories</small><strong>{{ categories|length }}</strong></div></section>
+<div class="section-title"><div><p class="eyebrow">LIBRARY</p><h2>Recent files</h2></div><a href="/files">View all →</a></div>
+<div class="panel">{% if files %}<div class="table-wrap"><table><thead><tr><th>File</th><th>Category</th><th>Size</th><th>SHA-256</th><th>Type</th><th>Processed</th></tr></thead><tbody>
+{% for f in files %}<tr><td><strong>{{ f.original_name }}</strong><small>{{ f.stored_path }}</small></td><td><span class="tag">{{ f.category }}</span></td><td>{{ (f.size_bytes / 1024)|round(1) }} KB</td><td><code>{{ f.sha256[:12] }}…</code></td><td>{{ 'Duplicate' if f.is_duplicate else 'Unique' }}</td><td>{{ f.processed_at }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<div class="empty"><div>✳</div><h3>Your library is empty</h3><p>Copy a few files into <code>storage/inbox/</code>, then scan or start the watcher.</p></div>{% endif %}</div>
+{% endblock %}
